@@ -99,6 +99,16 @@ The production build runs TypeScript checks and fetches Geist fonts from Google 
 
 ## Deployment considerations
 
+### Render backend
+
+Use the repository root as the Docker build context and `./Dockerfile` as the Dockerfile path. The image runs the Spring Boot JAR as a non-root user. It defaults to `SERVER_ADDRESS=0.0.0.0` and `SERVER_PORT=10000`. Set those variables on the service to override the image settings. Running Spring Boot directly still defaults to `127.0.0.1:8080`.
+
+Supply the three `SUPABASE_DB_*` variables at runtime. Set both webhook variables only when notification delivery is intended. Keep credentials out of build arguments and image layers. The image build skips tests. Run the suite separately against a disposable database.
+
+For an HTTP health check, use `/api/auth/session`. This public GET checks the web layer. It does not verify database connectivity. Spring Security denies the root path.
+
+### Frontend and database
+
 - Set `BACKEND_URL` in the Next.js build environment before `npm run build`. Rebuild after changing it. Keep the variable server-side. The proxy preserves the `/api` prefix and remaining path.
 - Run Next.js with `npm start` after building. The rewrite needs a server. The backend binds to loopback by default. For separate hosts or containers, configure `SERVER_ADDRESS` on a reachable private interface and restrict network access.
 - Review schema changes before using a production database. The project uses Hibernate `ddl-auto=update` and has no versioned migration workflow.
