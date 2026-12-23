@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 520" fill="none" stroke="#d6bc82" stroke-width="1.5" stroke-linejoin="round">
+  <defs>
+    <g id="window">
+      <path d="M0 0h32v54H0zM-4 54h40v4H-4zM4 50V4h24v46zM4 24h24M16 4v20" />
+    </g>
+    <g id="floor">
+      <use href="#window" x="0" />
+      <use href="#window" x="62" />
+      <use href="#window" x="124" />
+      <use href="#window" x="186" />
+    </g>
+    <g id="building">
+      <path d="M0 400V64h270v336M-6 64h282V54H-6zM0 54l30-44h210l30 44M34 10V0h39v10M0 72h270M0 370h270" />
+      <use href="#floor" x="26" y="92" />
+      <use href="#floor" x="26" y="182" />
+      <use href="#floor" x="26" y="272" />
+      <path d="M99 400v-51h72v51M94 349h82l-41-17zM106 400v-45h58v45M135 355v45" />
+    </g>
+    <g id="tree" fill="#103e32">
+      <path d="M0 195C-35 215-80 183-66 145Q-97 108-62 79Q-67 44-34 37C-23-11 35-10 39 44Q70 51 63 92C101 122 72 151 72 151C79 191 31 215 0 195Z" />
+      <path fill="none" d="M-5 280L0 56L5 280M0 172l44-54M0 144l-38-43M0 116l26-35M-2 179l-44-34M27 139l26-7M-22 119l-4-29" />
+    </g>
+    <g id="garden">
+      <use href="#building" transform="translate(212 211) scale(.65)" />
+      <use href="#building" transform="translate(-60 28)" fill="#103e32" />
+      <path d="M0 428h440m-440 8h360m-320 14h158m42 0h60m22 20h108" />
+      <use href="#tree" transform="translate(352 225) scale(.8)" />
+      <use href="#tree" transform="translate(203 126) scale(1.22)" />
+      <use href="#tree" transform="translate(34 263) scale(.83)" />
+    </g>
+  </defs>
+  <use href="#garden" />
+  <use href="#garden" transform="translate(1440 64) scale(-1 .86)" />
+</svg>

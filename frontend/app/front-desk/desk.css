@@ -1,0 +1,199 @@
+.desk {
+  align-items: start;
+  overflow: clip;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.desk-content {
+  width: min(100%, 1100px);
+  overflow-wrap: anywhere;
+}
+
+.desk header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--cream);
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.desk h1 {
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+  margin: 0 0 4px;
+}
+
+.desk header p {
+  font-size: .9rem;
+  color: #ebd4ad;
+}
+
+.desk section {
+  background: var(--cream);
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: 20px;
+  box-shadow: 0 12px 36px #001e1733;
+}
+
+.desk h2 {
+  font: 500 1.8rem Georgia, serif;
+  margin-bottom: 18px;
+}
+
+.desk form, .desk-lists {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+}
+
+.desk label {
+  margin: 0;
+}
+
+.desk .description {
+  grid-column: span 2;
+}
+
+.desk form input, .desk select, .desk textarea {
+  display: block;
+  width: 100%;
+  background: #fffefa;
+  border: 1px solid #bdc9bf;
+  border-radius: 9px;
+  padding: 11px;
+  margin-top: 7px;
+  color: var(--forest);
+  font: 400 1rem var(--font-geist-sans), Arial, sans-serif;
+}
+
+.desk textarea {
+  resize: vertical;
+}
+
+.desk input:focus, .desk select:focus, .desk textarea:focus {
+  outline: 2px solid #22634e;
+}
+
+.desk button {
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--forest);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: .93rem;
+}
+
+.desk header button {
+  margin-left: auto;
+  white-space: nowrap;
+  border: 1px solid #ebd4ad;
+}
+
+.desk button:hover:enabled {
+  background: #24634f;
+}
+
+.desk button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.desk-lists {
+  margin-top: 22px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.desk article, .candidate {
+  padding: 20px 0;
+  border-top: 1px solid #ded9cb;
+}
+
+.desk article:last-child, .candidate:last-child {
+  padding-bottom: 0;
+}
+
+.desk article p, .desk small {
+  margin-top: 6px;
+  font-weight: 400;
+  font-size: .94rem;
+  line-height: 1.5;
+  color: #425e52;
+}
+
+.desk article button, .candidate {
+  margin-top: 14px;
+}
+
+.desk-status {
+  display: inline-block;
+  padding: 5px 10px;
+  margin-bottom: 10px;
+  background: #e4ebdc;
+  border-radius: 20px;
+  font-size: .7rem;
+  font-weight: 650;
+  letter-spacing: .06em;
+}
+
+.candidates {
+  background: #f3ead7;
+  padding: 18px;
+  margin-top: 16px;
+  border-radius: 12px;
+}
+
+.candidate label {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  align-items: center;
+}
+
+.candidate input {
+  flex: none;
+  height: 20px;
+  width: 20px;
+  accent-color: var(--forest);
+}
+
+.desk-feedback {
+  position: sticky;
+  top: 8px;
+  z-index: 1;
+}
+
+.desk-feedback p:not(:empty) {
+  margin: 0 0 14px;
+  padding: 12px;
+  background: var(--cream);
+  border: 1px solid #c39c66;
+  border-radius: 10px;
+  box-shadow: 0 5px 18px #001e1722;
+}
+
+@media (max-width: 760px) {
+  .desk form, .desk-lists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .desk .description {
+    grid-column: auto;
+  }
+
+  .desk .leaf {
+    display: none;
+  }
+}
+
+.match-reasons {
+  margin-top: 12px;
+  padding-left: 20px;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.match-reasons li::marker {
+  color: #b57439;
+}
