@@ -4,7 +4,7 @@ COPY pom.xml .
 COPY src/main/ src/main/
 RUN mvn -B -ntp -DskipTests package
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre-noble
 WORKDIR /app
 COPY --from=build /build/target/*.jar app.jar
 ENV SERVER_ADDRESS=0.0.0.0 SERVER_PORT=10000
